@@ -1,0 +1,75 @@
+using System.ComponentModel.Design;
+
+namespace ConsoleApp1
+{
+    public class Program
+    {
+         static List<string> tasks = new List<string>();
+
+        static void Main(string[] args)
+        {
+            Addtask();
+            Viewtask();
+            Deletetask();
+            Viewtask();
+            completedtask();
+            Viewtask();
+        }
+
+
+
+        static void Addtask()
+        {
+            Console.WriteLine("Enter a task you need to complete : ");
+            string input = Console.ReadLine();
+
+            while (input != "no task")
+            {
+                tasks.Add(input);
+                input = Console.ReadLine();
+            }
+
+        }
+
+        static void Viewtask()
+        {
+            {
+                for (int i = 0; i < tasks.Count; i++)
+                {
+                    Console.WriteLine(tasks[i]);  
+                }
+            }
+        }
+
+        static void Deletetask()
+        {
+            Console.WriteLine("Enter the task number to delete : ");
+            string input = Console.ReadLine();
+
+            int taskno = int.Parse(input);
+
+            int index = taskno - 1;
+
+            tasks.RemoveAt(index);
+            Console.WriteLine("Task removed");
+
+        }
+
+        static void completedtask()
+        {
+            Console.WriteLine("Enter the task no. which is to be marked done : ");
+            string input = Console.ReadLine();
+
+            int completed = int.Parse(input);
+            int index = completed - 1;
+
+            tasks[index] = "[DONE] " + tasks[index];
+            Console.WriteLine("task completed");
+
+
+
+        }
+
+    }
+}
+    
